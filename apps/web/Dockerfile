@@ -1,6 +1,6 @@
 # Build context: repository root (bun workspace).
 #   docker build -f apps/web/Dockerfile --build-arg VITE_API_URL=https://api.example.com -t seapedia-web .
-FROM oven/bun:1.4.4-alpine AS deps
+FROM oven/bun:1.4.5-alpine AS deps
 WORKDIR /repo
 COPY package.json bun.lock ./
 COPY apps/web/package.json apps/web/
