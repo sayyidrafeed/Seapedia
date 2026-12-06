@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  BUN_VERSION: '1.4.4'
+  BUN_VERSION: '1.4.5'
 
 jobs:
   # Which deployables changed? A service is affected by its own directory, the shared platform
