@@ -118,7 +118,7 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
           ) : (
             <div className="h-[240px] w-full flex flex-col justify-between">
               <ChartContainer config={roleChartConfig} className="h-[180px] w-full">
-                <PieChart accessibilityLayer={false}>
+                <PieChart>
                   <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
                   <Pie
                     data={userRolesData}
@@ -127,6 +127,7 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
                     innerRadius={55}
                     outerRadius={75}
                     paddingAngle={3}
+                    rootTabIndex={-1}
                     dataKey="value"
                     nameKey="role"
                   >
@@ -178,7 +179,6 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
             <div className="h-[240px] w-full">
               <ChartContainer config={orderChartConfig} className="h-full w-full">
                 <BarChart
-                  accessibilityLayer={false}
                   data={orderStatusesData}
                   margin={{ top: 10, right: 10, left: -25, bottom: 0 }}
                 >
@@ -216,7 +216,6 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
             <div className="h-[200px] w-full">
               <ChartContainer config={deliveryChartConfig} className="h-full w-full">
                 <BarChart
-                  accessibilityLayer={false}
                   data={deliveryStatusesData}
                   margin={{ top: 10, right: 10, left: -25, bottom: 0 }}
                 >
