@@ -4,6 +4,8 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/
 import { roleChartConfig, orderChartConfig, deliveryChartConfig } from '../constants/chart-configs';
 import { useTranslation } from 'react-i18next';
 
+const AXIS_TICK = { fill: 'var(--color-muted-foreground)', fontSize: 10 };
+
 interface DashboardStats {
   users: {
     total: number;
@@ -125,6 +127,7 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
                     innerRadius={55}
                     outerRadius={75}
                     paddingAngle={3}
+                    rootTabIndex={-1}
                     dataKey="value"
                     nameKey="role"
                   >
@@ -179,18 +182,8 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
                   data={orderStatusesData}
                   margin={{ top: 10, right: 10, left: -25, bottom: 0 }}
                 >
-                  <XAxis
-                    dataKey="name"
-                    tickLine={false}
-                    axisLine={false}
-                    className="fill-muted-foreground text-[10px]"
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    allowDecimals={false}
-                    className="fill-muted-foreground text-[10px]"
-                  />
+                  <XAxis dataKey="name" tickLine={false} axisLine={false} tick={AXIS_TICK} />
+                  <YAxis tickLine={false} axisLine={false} allowDecimals={false} tick={AXIS_TICK} />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                   <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                     {orderStatusesData.map((entry, index) => (
@@ -226,18 +219,8 @@ export function AdminChartSection({ stats }: AdminChartSectionProps) {
                   data={deliveryStatusesData}
                   margin={{ top: 10, right: 10, left: -25, bottom: 0 }}
                 >
-                  <XAxis
-                    dataKey="name"
-                    tickLine={false}
-                    axisLine={false}
-                    className="fill-muted-foreground text-[10px]"
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    allowDecimals={false}
-                    className="fill-muted-foreground text-[10px]"
-                  />
+                  <XAxis dataKey="name" tickLine={false} axisLine={false} tick={AXIS_TICK} />
+                  <YAxis tickLine={false} axisLine={false} allowDecimals={false} tick={AXIS_TICK} />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                   <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                     {deliveryStatusesData.map((entry, index) => (
